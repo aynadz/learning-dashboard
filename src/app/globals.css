@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─────────────────────────────────────────────────── */
+:root {
+  --font-geist-sans: 'Syne', system-ui, sans-serif;
+  --font-geist-mono: 'JetBrains Mono', monospace;
+  --font-syne: 'Syne', system-ui, sans-serif;
+
+  /* Sidebar width tokens */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+
+  /* Transition tokens */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary font-sans;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234f8ef7' fill-opacity='0.025'%3E%3Cpath d='M0 0h40v1H0zM0 0v40h1V0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    min-height: 100dvh;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-default rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-strong;
+  }
+}
+
+/* ─── Component Utilities ───────────────────────────────────────────────────── */
+@layer components {
+  /* Bento tile base — all cards inherit from this */
+  .bento-tile {
+    @apply relative rounded-2xl bg-bg-surface border border-border-subtle overflow-hidden;
+    @apply shadow-card;
+    /* GPU-accelerate for smooth animations */
+    will-change: transform, opacity;
+    transform: translateZ(0);
+  }
+
+  /* Glowing gradient border on hover — implemented as an overlay */
+  .bento-tile-glow {
+    @apply absolute inset-0 rounded-2xl opacity-0 pointer-events-none;
+    @apply transition-opacity duration-300;
+    background: linear-gradient(
+      135deg,
+      rgba(79, 142, 247, 0.08) 0%,
+      rgba(124, 106, 247, 0.06) 50%,
+      rgba(79, 142, 247, 0.04) 100%
+    );
+    border: 1px solid rgba(79, 142, 247, 0.2);
+  }
+
+  .bento-tile:hover .bento-tile-glow {
+    @apply opacity-100;
+  }
+
+  /* Skeleton loader shimmer */
+  .skeleton {
+    @apply bg-bg-elevated rounded-xl;
+    background: linear-gradient(
+      90deg,
+      theme('colors.bg.elevated') 25%,
+      theme('colors.bg.overlay') 50%,
+      theme('colors.bg.elevated') 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* Grain texture overlay for cards */
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.025;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    border-radius: inherit;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: scroll !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
